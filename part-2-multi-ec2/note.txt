@@ -1,0 +1,2 @@
+ssh -i ~/keys/part1-key.pem ubuntu@13.203.228.156  # Flask
+ssh -i ~/keys/part1-key.pem ubuntu@43.204.149.21  # Express

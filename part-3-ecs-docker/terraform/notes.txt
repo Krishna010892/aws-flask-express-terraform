@@ -1,0 +1,42 @@
+Outputs:
+
+express_ecr_url = "757863165225.dkr.ecr.ap-south-1.amazonaws.com/flask-express-ecs-express"
+flask_ecr_url = "757863165225.dkr.ecr.ap-south-1.amazonaws.com/flask-express-ecs-flask"
+
+
+
+Quick recap of what main.tf will contain for Part-3:
+
+Provider block
+
+provider "aws" {
+  region = var.region
+}
+
+
+ECR repositories
+
+resource "aws_ecr_repository" "flask_repo" { ... }
+resource "aws_ecr_repository" "express_repo" { ... }
+
+
+VPC + Subnet + IGW + Route Table
+
+resource "aws_vpc" "main" { ... }
+resource "aws_subnet" "public" { ... }
+resource "aws_internet_gateway" "igw" { ... }
+resource "aws_route_table" "public" { ... }
+resource "aws_route" "internet_access" { ... }
+resource "aws_route_table_association" "public" { ... }
+
+
+Security Groups
+
+resource "aws_security_group" "alb_sg" { ... }
+resource "aws_security_group" "ecs_sg" { ... }
+
+
+Outputs:
+
+express_ecr_url = "757863165225.dkr.ecr.ap-south-1.amazonaws.com/flask-express-ecs-express:latest"
+flask_ecr_url = "757863165225.dkr.ecr.ap-south-1.amazonaws.com/flask-express-ecs-flask:latest"
